@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vasu Enterprises - Premier Manpower Supply</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --dark: #0f0f23;
+            --dark-blue: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            --glass: rgba(255,255,255,0.1);
+        }
+        * { font-family: 'Poppins', sans-serif; }
+        body { 
+            background: linear-gradient(135deg, var(--dark) 0%, #1a1a2e 50%, #16213e 100%);
+            color: white; 
+            overflow-x: hidden;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: rgba(15,15,35,0.95) !important;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .navbar-brand {
+            background: var(--primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(102,126,234,0.9), rgba(118,75,162,0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grain)"/></svg>');
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"><animate attributeName="cy" values="20;80;20" dur="3s" repeatCount="indefinite"/></circle></svg>') repeat;
+            animation: float 20s infinite linear;
+        }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            background: linear-gradient(45deg, #fff, #f0f0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        @keyframes glow { from { text-shadow: 0 0 20px #667eea; } to { text-shadow: 0 0 30px #764ba2; } }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+        .glass-card:hover::before { left: 100%; }
+        .glass-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            border-color: rgba(255,255,255,0.4);
+        }
+        .glass-card i { 
+            background: var(--primary);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+
+        /* Stats */
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--secondary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Contact - CHANGED TO DARK BLUE (STRAIGHT) */
+        .contact-hero {
+            background: var(--dark-blue); /* Now matches main dark theme */
+            padding: 4rem 0;
+        }
+
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s ease forwards;
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in-up:nth-child(1) { animation-delay: 0.1s; }
+        .fade-in-up:nth-child(2) { animation-delay: 0.2s; }
+        .fade-in-up:nth-child(3) { animation-delay: 0.3s; }
+
+        footer {
+            background: rgba(15,15,35,0.95);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-users me-2"></i>Vasu Enterprises</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#whyus">Why Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="hero text-center text-white d-flex align-items-center">
+        <div class="container position-relative z-index-1">
+            <h1 class="display-2 fw-bold mb-4">Premier Manpower<br>Solutions</h1>
+            <p class="lead fs-4 mb-5 opacity-90">Connecting top companies with reliable, skilled workforce across industries</p>
+            <a href="#contact" class="btn btn-lg px-5 py-3 fs-5 fw-bold glass-card text-white text-decoration-none">
+                <i class="fas fa-phone me-2"></i>Call Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row text-center g-4">
+                <div class="col-md-4 fade-in-up">
+                    <div class="stat-number">₹1 Cr+</div>
+                    <h5>Current Turnover</h5>
+                </div>
+                <div class="col-md-4 fade-in-up">
+                    <div class="stat-number">ISO 9001</div>
+                    <h5>Certified</h5>
+                </div>
+                <div class="col-md-4 fade-in-up">
+                    <div class="stat-number">2024</div>
+                    <h5>Founded</h5>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="display-5 fw-bold mb-4">About Vasu Enterprises</h2>
+                    <p class="fs-5 lh-lg mb-4">Founded by Mr. Ankit Kumar in FY 2024. ISO 9001:2015 QMS Certified with GST NO-09EUCPK5991J1ZZ. Strong regional network delivering top-tier manpower solutions.</p>
+                    <p class="fs-5">Our rigorous selection process ensures reliable, skilled workers for manufacturing, construction, hospitality, and logistics.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="glass-card p-5">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=500&fit=crop&round" class="img-fluid rounded-circle mx-auto d-block shadow-lg" style="width: 250px; height: 250px; object-fit: cover;" alt="Team">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-5" style="background: rgba(102,126,234,0.1);">
+        <div class="container">
+            <h2 class="text-center display-5 fw-bold mb-5">Our Core Services</h2>
+            <div class="row g-4">
+                <div class="col-md-4 fade-in-up">
+                    <div class="glass-card h-100 p-5 text-center">
+                        <i class="fab fa-earlybirds"></i>
+                        <h4 class="fw-bold mb-3 mt-3">Temporary & Permanent Staffing</h4>
+                        <p class="lead">Flexible workforce scaling for short-term projects and long-term roles.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in-up">
+                    <div class="glass-card h-100 p-5 text-center">
+                        <i class="fas fa-tools"></i>
+                        <h4 class="fw-bold mb-3 mt-3">Skilled Labor Supply</h4>
+                        <p class="lead">ITI technicians, semi-skilled workers for manufacturing & logistics.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-in-up">
+                    <div class="glass-card h-100 p-5 text-center">
+                        <i class="fas fa-hard-hat"></i>
+                        <h4 class="fw-bold mb-3 mt-3">Unskilled Labor Supply</h4>
+                        <p class="lead">Construction, hospitality with full PF, ESI, bonus & gratuity compliance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us -->
+    <section id="whyus" class="py-5">
+        <div class="container">
+            <h2 class="text-center display-5 fw-bold mb-5">Why Choose Vasu Enterprises?</h2>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-4 text-center h-100">
+                        <i class="fas fa-rocket fa-3x mb-3"></i>
+                        <h5 class="fw-bold mb-3">Unlock Your Potential</h5>
+                        <p>Work with top companies, gain experience, build rewarding career.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-4 text-center h-100">
+                        <i class="fas fa-coins fa-3x mb-3"></i>
+                        <h5 class="fw-bold mb-3">Competitive Rewards</h5>
+                        <p>Attractive salaries, timely payments, bonuses & benefits.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="glass-card p-4 text-center h-100">
+                        <i class="fas fa-chart-line fa-3x mb-3"></i>
+                        <h5 class="fw-bold mb-3">Career Growth</h5>
+                        <p>Training programs, skill development, advancement opportunities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact - NOW DARK BLUE LIKE ABOVE SECTIONS -->
+    <section id="contact" class="contact-hero py-5">
+        <div class="container text-center">
+            <h2 class="display-4 fw-bold mb-4">Ready to Get Started?</h2>
+            <p class="lead fs-3 mb-5">Contact us directly for immediate manpower solutions</p>
+            
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-5 col-lg-4">
+                    <div class="glass-card p-5 text-center">
+                        <i class="fas fa-phone fa-3x mb-3 text-white"></i>
+                        <h4 class="fw-bold mb-3">Call Now</h4>
+                        <a href="tel:+918510864080" class="fs-4 fw-bold text-white text-decoration-none d-block mb-2">+91 85108 64080</a>
+                        <p class="opacity-75 mb-0">Available 24/7</p>
+                    </div>
+                </div>
+                <div class="col-md-5 col-lg-4">
+                    <div class="glass-card p-5 text-center">
+                        <i class="fas fa-envelope fa-3x mb-3 text-white"></i>
+                        <h4 class="fw-bold mb-3">Email Us</h4>
+                        <a href="mailto:vasuenterprises42@gmail.com" class="fs-4 fw-bold text-white text-decoration-none d-block mb-2">vasuenterprises42@gmail.com</a>
+                        <p class="opacity-75 mb-0">Response within 2 hours</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-5">
+                <p class="fs-5 opacity-75 mb-0">
+                    <i class="fas fa-map-marker-alt me-2"></i>
+                    IRON GYM, Hapur Delhi Road, Pilkhuwa, Hapur 245304
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center">
+        <p class="mb-0 opacity-75">&copy; 2026 Vasu Enterprises | ISO 9001:2015 Certified | GST: 09EUCPK5991J1ZZ</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(15,15,35,0.98)';
+            } else {
+                navbar.style.background = 'rgba(15,15,35,0.95)';
+            }
+        });
+
+        // Animate stats on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        });
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            el.style.animationPlayState = 'paused';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
